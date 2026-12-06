@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Grade 6 Mathematics: Adaptive Prime Numbers Assessment (35 K-S-A MCQs)</title>
+<style>
+  :root {
+    --navy: #132043;
+    --navy-light: #1E3264;
+    --blue: #1D4ED8;
+    --blue-soft: #EFF6FF;
+    --blue-border: #BFDBFE;
+    --coral: #C2410C;
+    --coral-soft: #FFF7ED;
+    --coral-border: #FED7AA;
+    --emerald: #047857;
+    --emerald-soft: #ECFDF5;
+    --emerald-border: #A7F3D0;
+    --amber: #B45309;
+    --amber-soft: #FFFBEB;
+    --amber-border: #FDE68A;
+    --purple: #6D28D9;
+    --purple-soft: #F5F3FF;
+    --bg: #F1F5FB;
+    --card: #FFFFFF;
+    --text: #111827;
+    --muted: #4B5563;
+    --border: #D8E2F0;
+    --shadow: 0 8px 24px rgba(19, 32, 67, 0.08);
+    --radius: 14px;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: "Times New Roman", Times, Georgia, serif;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  .top-header {
+    background: linear-gradient(135deg, var(--navy) 0%, #1B2E63 100%);
+    color: #FFFFFF;
+    border-bottom: 4px solid #F59E0B;
+    padding: 16px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 4px 16px rgba(19, 32, 67, 0.18);
+  }
+
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand-title {
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+
+  .brand-sub {
+    margin: 2px 0 0;
+    font-size: 0.92rem;
+    color: #CBD5E1;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    min-width: 120px;
+    justify-content: center;
+  }
+
+  .timer-pill.warning {
+    background: #DC2626;
+    border-color: #FCA5A5;
+    animation: pulseWarn 1.2s infinite;
+  }
+
+  @keyframes pulseWarn {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+  }
+
+  .btn {
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .btn:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--blue);
+    color: #FFFFFF;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: #1E40AF;
+  }
+
+  .btn-coral {
+    background: var(--coral);
+    color: #FFFFFF;
+  }
+  .btn-coral:hover:not(:disabled) {
+    background: #9A3412;
+  }
+
+  .btn-emerald {
+    background: var(--emerald);
+    color: #FFFFFF;
+  }
+  .btn-emerald:hover:not(:disabled) {
+    background: #065F46;
+  }
+
+  .btn-outline {
+    background: #FFFFFF;
+    color: var(--navy);
+    border: 1.5px solid var(--border);
+  }
+  .btn-outline:hover:not(:disabled) {
+    border-color: var(--blue);
+    color: var(--blue);
+    background: var(--blue-soft);
+  }
+
+  .btn-ghost-light {
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+  .btn-ghost-light:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1180px;
+    margin: 22px auto 40px;
+    padding: 0 18px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* Welcome Screen */
+  .welcome-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  @media (max-width: 860px) {
+    .welcome-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--blue-soft);
+    color: var(--blue);
+    border: 1px solid var(--blue-border);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 10px;
+  }
+
+  .welcome-title {
+    margin: 0 0 10px;
+    font-size: 2rem;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+
+  .welcome-desc {
+    margin: 0 0 18px;
+    font-size: 1.08rem;
+    color: var(--muted);
+  }
+
+  .blueprint-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 18px 0;
+  }
+
+  @media (max-width: 560px) {
+    .blueprint-stats {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .stat-tile {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .stat-val {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--blue);
+    display: block;
+  }
+
+  .stat-lbl {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .tier-bar {
+    display: flex;
+    height: 14px;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 10px 0 8px;
+    border: 1px solid var(--border);
+  }
+
+  .tier-seg-easy { width: 60%; background: var(--emerald); }
+  .tier-seg-med { width: 22.86%; background: var(--blue); }
+  .tier-seg-hard { width: 17.14%; background: var(--coral); }
+
+  .tier-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+  }
+
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  .form-label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--navy);
+    font-size: 0.98rem;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 10px 13px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 1.02rem;
+    color: var(--text);
+    background: #FFFFFF;
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+  }
+
+  /* Quiz Layout */
+  .quiz-layout {
+    display: grid;
+    grid-template-columns: 1fr 310px;
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media (max-width: 920px) {
+    .quiz-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .progress-wrap {
+    margin-bottom: 16px;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.94rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .progress-track {
+    height: 10px;
+    background: #DCE5F4;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--emerald), var(--blue), var(--coral));
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  .badges-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    border: 1px solid transparent;
+  }
+
+  .badge-easy { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+  .badge-med { background: var(--blue-soft); color: var(--blue); border-color: var(--blue-border); }
+  .badge-hard { background: var(--coral-soft); color: var(--coral); border-color: var(--coral-border); }
+  .badge-ksa-k { background: #EEF2FF; color: #3730A3; border-color: #C7D2FE; }
+  .badge-ksa-s { background: #F0FDF4; color: #166534; border-color: #BBF7D0; }
+  .badge-ksa-a { background: #FFFBEB; color: #92400E; border-color: #FDE68A; }
+  .badge-bloom { background: #F8FAFC; color: #334155; border-color: #CBD5E1; }
+
+  .question-number {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 6px;
+  }
+
+  .question-stem {
+    font-size: 1.32rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 14px;
+    line-height: 1.42;
+  }
+
+  .visual-box {
+    background: #F8FAFC;
+    border: 1.5px dashed #93C5FD;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    font-size: 1.04rem;
+    color: var(--navy);
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    background: #FFFFFF;
+    border: 1.8px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-size: 1.08rem;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: all 0.15s ease;
+  }
+
+  .option-btn:hover {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+  }
+
+  .option-btn.selected {
+    border-color: var(--blue);
+    background: #DBEAFE;
+    box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.2);
+  }
+
+  .opt-letter {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--navy);
+  }
+
+  .option-btn.selected .opt-letter {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #FFFFFF;
+  }
+
+  .hint-box {
+    background: var(--amber-soft);
+    border: 1.5px solid var(--amber-border);
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin-bottom: 16px;
+    font-size: 0.98rem;
+    color: #78350F;
+  }
+
+  .quiz-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Sidebar */
+  .sidebar-card {
+    padding: 18px;
+  }
+
+  .sidebar-title {
+    margin: 0 0 10px;
+    font-size: 1.08rem;
+    color: var(--navy);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+
+  .adaptive-banner {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: #FFFFFF;
+    border-radius: 12px;
+    padding: 13px 14px;
+    margin-bottom: 14px;
+  }
+
+  .adaptive-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #FCD34D;
+    font-weight: 700;
+  }
+
+  .adaptive-stage {
+    font-size: 1.08rem;
+    font-weight: 700;
+    margin: 3px 0;
+  }
+
+  .adaptive-note {
+    font-size: 0.86rem;
+    color: #DBEAFE;
+    margin: 0;
+  }
+
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .nav-num {
+    height: 33px;
+    border-radius: 8px;
+    border: 1.4px solid var(--border);
+    background: #FFFFFF;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .nav-num:hover { border-color: var(--blue); }
+  .nav-num.current { border: 2px solid var(--navy); background: #E0E7FF; }
+  .nav-num.answered { background: var(--blue); color: #FFFFFF; border-color: var(--blue); }
+  .nav-num.flagged::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #F59E0B;
+  }
+
+  .nav-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  /* Results Dashboard */
+  .results-hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1D356F 100%);
+    color: #FFFFFF;
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .score-big {
+    font-size: 2.7rem;
+    font-weight: 700;
+    line-height: 1.05;
+    color: #FCD34D;
+  }
+
+  .analytics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 820px) {
+    .analytics-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.96rem;
+    margin-top: 8px;
+  }
+
+  table.data-table th {
+    background: var(--navy);
+    color: #FFFFFF;
+    text-align: left;
+    padding: 9px 11px;
+    font-weight: 700;
+  }
+
+  table.data-table td {
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  table.data-table tr:nth-child(even) td {
+    background: #F8FAFC;
+  }
+
+  .review-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .review-item {
+    border: 1.5px solid var(--border);
+    border-left: 5px solid var(--blue);
+    border-radius: 12px;
+    padding: 15px 17px;
+    margin-bottom: 12px;
+    background: #FFFFFF;
+  }
+
+  .review-item.correct { border-left-color: var(--emerald); }
+  .review-item.incorrect { border-left-color: var(--coral); }
+  .review-item.unanswered { border-left-color: #94A3B8; }
+
+  .exp-box {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 13px;
+    margin-top: 9px;
+    font-size: 0.96rem;
+    color: var(--navy);
+  }
+
+  /* Modal & Toast */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(19, 32, 67, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 80;
+    padding: 16px;
+  }
+
+  .modal-box {
+    background: #FFFFFF;
+    border-radius: 14px;
+    max-width: 460px;
+    width: 100%;
+    padding: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: var(--navy);
+    color: #FFFFFF;
+    padding: 12px 18px;
+    border-radius: 10px;
+    border-left: 4px solid #F59E0B;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
+    font-size: 0.96rem;
+    z-index: 90;
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: all 0.22s ease;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="header-inner">
+    <div>
+      <h1 class="brand-title">Grade 6 Mathematics: Adaptive Prime Numbers Mastery</h1>
+      <p class="brand-sub">Khan Academy-Style &amp; K-S-A Assessment · 35 Questions · Times New Roman Academic Edition</p>
+    </div>
+    <div class="header-controls">
+      <div id="timerDisplay" class="timer-pill" aria-live="polite">⏱ 25:00</div>
+      <button id="pauseBtn" class="btn btn-ghost-light hidden" type="button">Pause</button>
+      <button id="headerSubmitBtn" class="btn btn-coral hidden" type="button">Finish &amp; Grade</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- WELCOME VIEW -->
+  <section id="welcomeView" class="card">
+    <div class="welcome-grid">
+      <div>
+        <span class="hero-badge">Adaptive K-S-A Assessment</span>
+        <h2 class="welcome-title">Prime Numbers &amp; Fast Identification Tricks</h2>
+        <p class="welcome-desc">
+          Designed for Grade 6 mastery following Khan Academy conceptual rigor and the K-S-A framework
+          (<strong>Knowledge</strong>, <strong>Skills</strong>, and <strong>Application</strong>).
+          Questions adapt smoothly from foundational confidence-builders to Olympiad-level challenges.
+        </p>
+
+        <div class="blueprint-stats">
+          <div class="stat-tile">
+            <span class="stat-val">35</span>
+            <span class="stat-lbl">Curated MCQs</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-val">25 Min</span>
+            <span class="stat-lbl">Timed Challenge</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-val">.DOC</span>
+            <span class="stat-lbl">Word Grading Report</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 14px;">
+          <strong style="color: var(--navy);">Adaptive Difficulty Curve (Escalating Progression):</strong>
+          <div class="tier-bar" role="img" aria-label="60% Easy, 23% Medium, 17% Hard">
+            <div class="tier-seg-easy"></div>
+            <div class="tier-seg-med"></div>
+            <div class="tier-seg-hard"></div>
+          </div>
+          <div class="tier-legend">
+            <span><span class="dot" style="background: var(--emerald);"></span><strong>Tier 1 Easy (60%):</strong> 21 Questions (Q1–Q21)</span>
+            <span><span class="dot" style="background: var(--blue);"></span><strong>Tier 2 Medium (23%):</strong> 8 Questions (Q22–Q29)</span>
+            <span><span class="dot" style="background: var(--coral);"></span><strong>Tier 3 Hard (17%):</strong> 6 Questions (Q30–Q35)</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px;">
+        <h3 style="margin: 0 0 12px; color: var(--navy); font-size: 1.2rem;">Student Registration</h3>
+        <div class="form-group">
+          <label class="form-label" for="studentName">Student Name</label>
+          <input id="studentName" class="form-input" type="text" placeholder="e.g., Auripra" value="Auripra" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="studentGrade">Grade / Class</label>
+          <input id="studentGrade" class="form-input" type="text" value="Grade 6 Mathematics" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adaptiveMode">Adaptive Pacing Mode</label>
+          <select id="adaptiveMode" class="form-input">
+            <option value="progressive" selected>Progressive Adaptive (60% Easy → Medium → Hard)</option>
+            <option value="dynamic">Dynamic Streak Adaptive (Hot Streaks Unlock Harder Qs Early)</option>
+          </select>
+        </div>
+        <button id="startExamBtn" class="btn btn-primary" type="button" style="width: 100%; padding: 12px; font-size: 1.08rem;">
+          Start 25-Minute Assessment →
+        </button>
+        <p style="margin: 10px 0 0; font-size: 0.86rem; color: var(--muted); text-align: center;">
+          Includes Khan-style hints, instant analytics, and a downloadable Times New Roman Word report with full answer keys.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ VIEW -->
+  <section id="quizView" class="quiz-layout hidden">
+    <div class="card">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progressText">Question 1 of 35</span>
+          <span id="answeredCountText">Answered: 0 / 35</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="badges-row" id="badgesRow"></div>
+      <div class="question-number" id="qHeaderLabel">Question 1</div>
+      <h2 class="question-stem" id="qStem"></h2>
+      <div id="qVisual" class="visual-box hidden"></div>
+      <div id="optionsContainer" class="options-list"></div>
+
+      <div id="hintBox" class="hint-box hidden"></div>
+
+      <div class="quiz-actions">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="prevBtn" class="btn btn-outline" type="button">← Previous</button>
+          <button id="hintBtn" class="btn btn-outline" type="button">💡 Khan Hint</button>
+          <button id="flagBtn" class="btn btn-outline" type="button">⚑ Flag</button>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="nextBtn" class="btn btn-primary" type="button">Next Question →</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="card sidebar-card">
+      <div class="adaptive-banner">
+        <div class="adaptive-label">Adaptive Engine Status</div>
+        <div id="adaptiveStageTitle" class="adaptive-stage">Tier 1: Foundational Core</div>
+        <p id="adaptiveStageNote" class="adaptive-note">Building speed &amp; prime instincts (60% Easy Zone)</p>
+      </div>
+
+      <h3 class="sidebar-title">Question Navigator (1–35)</h3>
+      <div id="navGrid" class="nav-grid"></div>
+
+      <div class="nav-legend">
+        <span><span class="dot" style="background: var(--blue);"></span>Answered</span>
+        <span><span class="dot" style="background: #FFFFFF; border: 1.5px solid var(--navy);"></span>Current</span>
+        <span><span class="dot" style="background: #F59E0B;"></span>Flagged</span>
+      </div>
+
+      <button id="sidebarSubmitBtn" class="btn btn-coral" type="button" style="width: 100%;">
+        Submit &amp; Generate Report
+      </button>
+    </aside>
+  </section>
+
+  <!-- RESULTS VIEW -->
+  <section id="resultsView" class="hidden">
+    <div class="results-hero">
+      <div>
+        <div style="font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.8px; color: #FCD34D; font-weight: 700;">
+          Automated Grading Report Ready
+        </div>
+        <h2 id="resStudentHeading" style="margin: 4px 0 6px; font-size: 1.8rem;">Assessment Complete</h2>
+        <p id="resMetaLine" style="margin: 0; color: #DBEAFE; font-size: 0.98rem;"></p>
+      </div>
+      <div style="text-align: right;">
+        <div id="resScoreBig" class="score-big">0 / 35</div>
+        <div id="resPercentBadge" style="font-size: 1.08rem; font-weight: 700; color: #FFFFFF;">0% · Mastery Level</div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
+      <button id="downloadWordBtn" class="btn btn-emerald" type="button" style="font-size: 1.04rem; padding: 11px 20px;">
+        ⬇ Download Word Grading Report (.doc)
+      </button>
+      <button id="retakeBtn" class="btn btn-outline" type="button">
+        ↺ Retake Assessment
+      </button>
+    </div>
+
+    <div class="analytics-grid">
+      <div class="card">
+        <h3 style="margin: 0 0 8px; color: var(--navy);">Adaptive Difficulty Tier Analysis</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Difficulty Tier</th>
+              <th>Weight</th>
+              <th>Correct</th>
+              <th>Accuracy</th>
+            </tr>
+          </thead>
+          <tbody id="tierStatsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3 style="margin: 0 0 8px; color: var(--navy);">K-S-A Cognitive Domain Profile</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>K-S-A Domain</th>
+              <th>Focus</th>
+              <th>Correct</th>
+              <th>Accuracy</th>
+            </tr>
+          </thead>
+          <tbody id="ksaStatsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+        <h3 style="margin: 0; color: var(--navy); font-size: 1.3rem;">Complete Answer Key &amp; Khan-Style Step-by-Step Explanations</h3>
+        <div class="review-filter-bar" id="reviewFilterBar">
+          <button class="btn btn-primary" data-filter="all" type="button">All (35)</button>
+          <button class="btn btn-outline" data-filter="incorrect" type="button">Missed Only</button>
+          <button class="btn btn-outline" data-filter="correct" type="button">Correct Only</button>
+        </div>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+</main>
+
+<!-- CONFIRM SUBMIT MODAL -->
+<div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <h3 id="modalTitle" style="margin: 0 0 8px; color: var(--navy); font-size: 1.3rem;">Submit Assessment for Grading?</h3>
+    <p id="modalBody" style="margin: 0 0 18px; color: var(--muted); font-size: 1.02rem;"></p>
+    <div style="display: flex; justify-content: flex-end; gap: 10px;">
+      <button id="cancelModalBtn" class="btn btn-outline" type="button">Continue Working</button>
+      <button id="confirmSubmitBtn" class="btn btn-coral" type="button">Yes, Grade Now</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+// =========================================================================
+// 35 KHAN ACADEMY-STYLE & K-S-A ADAPTIVE PRIME NUMBER MCQs
+// Breakdown: 21 Easy (60%) | 8 Medium (22.9%) | 6 Hard (17.1%)
+// Every question is mathematically verified for Grade 6 Mastery.
+// =========================================================================
+const QUESTION_BANK = [
+  // ---------- TIER 1: EASY / FOUNDATIONAL (21 Questions = 60%) ----------
+  {
+    id: 1, tier: "Easy", ksa: "Knowledge", bloom: "Remember",
+    stem: "Which statement accurately defines a prime number?",
+    visual: "",
+    options: [
+      "A whole number greater than 1 that has exactly two factors: 1 and itself",
+      "Any odd whole number greater than 0",
+      "A whole number that can be divided evenly by 2",
+      "Any whole number that has at least three different factors"
+    ],
+    answer: 0,
+    hint: "Count how many factors a prime number has—and remember that 1 is excluded.",
+    explanation: "By definition, a prime number is a whole number greater than 1 with exactly two distinct positive factors: 1 and itself (for example, 2, 3, 5, 7, 11)."
+  },
+  {
+    id: 2, tier: "Easy", ksa: "Knowledge", bloom: "Understand",
+    stem: "Why is the number 1 classified as NEITHER prime nor composite?",
+    visual: "",
+    options: [
+      "Because 1 is an odd number",
+      "Because 1 has only one factor (itself), not two distinct factors",
+      "Because 1 is smaller than 10",
+      "Because 1 can be divided by every whole number"
+    ],
+    answer: 1,
+    hint: "A prime number needs 2 factors; a composite number needs 3 or more factors. How many does 1 have?",
+    explanation: "1 has only a single positive factor (1). Since primes require exactly 2 factors and composites require 3 or more, 1 belongs to neither group."
+  },
+  {
+    id: 3, tier: "Easy", ksa: "Knowledge", bloom: "Remember",
+    stem: "What is the ONLY even prime number?",
+    visual: "",
+    options: ["0", "2", "4", "6"],
+    answer: 1,
+    hint: "Every even number greater than this one is divisible by 2 and therefore has at least 3 factors.",
+    explanation: "2 has only two factors (1 and 2), so it is prime. Every other even number (4, 6, 8, ...) is divisible by 2 in addition to 1 and itself, making it composite."
+  },
+  {
+    id: 4, tier: "Easy", ksa: "Knowledge", bloom: "Remember",
+    stem: "Which of the following numbers is a prime number?",
+    visual: "",
+    options: ["9", "12", "13", "15"],
+    answer: 2,
+    hint: "Check which number cannot be made by multiplying two smaller whole numbers greater than 1.",
+    explanation: "13 has only two factors (1 and 13). Meanwhile, 9 = 3 × 3, 12 = 3 × 4, and 15 = 3 × 5 are all composite."
+  },
+  {
+    id: 5, tier: "Easy", ksa: "Knowledge", bloom: "Remember",
+    stem: "Which of the following numbers is a COMPOSITE number?",
+    visual: "",
+    options: ["7", "11", "17", "21"],
+    answer: 3,
+    hint: "Try adding the digits of each number to test divisibility by 3!",
+    explanation: "21 is composite because 2 + 1 = 3 (divisible by 3: 21 = 3 × 7). The numbers 7, 11, and 17 are all prime."
+  },
+  {
+    id: 6, tier: "Easy", ksa: "Skills", bloom: "Understand",
+    stem: "Auripra tries to arrange 7 square tiles into a neat rectangle with more than one row, without any leftover tiles. What will she discover?",
+    visual: "Visual Array Challenge:  [■][■][■][■][■][■][■]  (7 tiles)",
+    options: [
+      "She can make a 2 × 3 rectangle with no leftovers",
+      "She can only form a single straight row (1 × 7) because 7 is prime",
+      "She can make a 3 × 3 rectangle",
+      "She can split 7 into two equal rows of 3.5 whole tiles"
+    ],
+    answer: 1,
+    hint: "Prime numbers only form one rectangular array: 1 row by n columns.",
+    explanation: "Because 7 is prime, its only whole-number factor pair is 1 × 7. It can only form a single row of 7 tiles, never a multi-row rectangle."
+  },
+  {
+    id: 7, tier: "Easy", ksa: "Knowledge", bloom: "Remember",
+    stem: "How many prime numbers are there between 1 and 10?",
+    visual: "Numbers to inspect:  1, 2, 3, 4, 5, 6, 7, 8, 9, 10",
+    options: ["3", "4", "5", "6"],
+    answer: 1,
+    hint: "Remember: 1 is not prime, 2 is prime, and 9 = 3 × 3 is composite!",
+    explanation: "There are exactly 4 prime numbers between 1 and 10: 2, 3, 5, and 7. (1 is neither; 4, 6, 8, 9, and 10 are composite.)"
+  },
+  {
+    id: 8, tier: "Easy", ksa: "Skills", bloom: "Apply",
+    stem: "Using the fast ending-digit shortcut, why can you INSTANTLY tell that 84 is NOT prime?",
+    visual: "",
+    options: [
+      "Because 84 ends in an even digit (4), so it is divisible by 2",
+      "Because 84 is greater than 50",
+      "Because 84 has two digits",
+      "Because 8 − 4 = 4"
+    ],
+    answer: 0,
+    hint: "Any whole number larger than 2 that ends in 0, 2, 4, 6, or 8 has 2 as a factor.",
+    explanation: "Since 84 ends in 4 (an even digit) and is greater than 2, it is divisible by 2 (84 = 2 × 42), so it is immediately composite."
+  },
+  {
+    id: 9, tier: "Easy", ksa: "Skills", bloom: "Apply",
+    stem: "Using the fast divisibility rule for 5, which number below is IMMEDIATELY eliminated as composite?",
+    visual: "",
+    options: ["23", "31", "65", "47"],
+    answer: 2,
+    hint: "Any number greater than 5 ending in 0 or 5 divides evenly by 5.",
+    explanation: "65 ends in 5 and is greater than 5, so 5 divides it evenly (65 = 5 × 13). Thus 65 is composite, while 23, 31, and 47 are prime."
+  },
+  {
+    id: 10, tier: "Easy", ksa: "Knowledge", bloom: "Understand",
+    stem: "Every prime number greater than 5 MUST end in one of which four digits?",
+    visual: "",
+    options: [
+      "0, 2, 4, or 6",
+      "1, 3, 7, or 9",
+      "1, 3, 5, or 7",
+      "2, 3, 5, or 7"
+    ],
+    answer: 1,
+    hint: "Eliminate all even endings (0, 2, 4, 6, 8) and the multiple-of-5 ending (5).",
+    explanation: "Numbers > 5 ending in 0, 2, 4, 6, or 8 divide by 2, and those ending in 5 divide by 5. Therefore, every prime > 5 must end in 1, 3, 7, or 9."
+  },
+  {
+    id: 11, tier: "Easy", ksa: "Skills", bloom: "Apply",
+    stem: "Apply the digit-sum rule for 3 to test the number 39. What do you find?",
+    visual: "Digit Sum Check:  3 + 9 = ?",
+    options: [
+      "3 + 9 = 12, which is divisible by 3, so 39 is composite",
+      "3 + 9 = 12, which is even, so 39 is prime",
+      "39 ends in 9, so it must be prime",
+      "39 is divisible by 5"
+    ],
+    answer: 0,
+    hint: "If the sum of a number's digits is a multiple of 3 (3, 6, 9, 12, 15, ...), the number divides by 3.",
+    explanation: "The digit sum is 3 + 9 = 12, and 12 ÷ 3 = 4. That proves 39 is divisible by 3 (39 = 3 × 13), so 39 is composite."
+  },
+  {
+    id: 12, tier: "Easy", ksa: "Knowledge", bloom: "Remember",
+    stem: "Which list contains ONLY prime numbers?",
+    visual: "",
+    options: [
+      "2, 3, 5, 7, 9",
+      "1, 2, 3, 5, 7",
+      "2, 3, 5, 7, 11",
+      "3, 5, 7, 11, 15"
+    ],
+    answer: 2,
+    hint: "Watch out for 1 (neither) and odd composites like 9 and 15!",
+    explanation: "2, 3, 5, 7, and 11 are the first five prime numbers. The other choices sneak in 9 (3 × 3), 1 (neither), or 15 (3 × 5)."
+  },
+  {
+    id: 13, tier: "Easy", ksa: "Skills", bloom: "Apply",
+    stem: "Which of the following is the complete list of prime numbers between 10 and 20?",
+    visual: "Band: 11, 12, 13, 14, 15, 16, 17, 18, 19, 20",
+    options: [
+      "11, 13, 15, 17, 19",
+      "11, 13, 17, 19",
+      "11, 13, 17",
+      "13, 17, 19"
+    ],
+    answer: 1,
+    hint: "Test 15 using the 5-rule! Remember the decade code starts with 4, 4...",
+    explanation: "The four primes between 10 and 20 are 11, 13, 17, and 19. (15 = 3 × 5 is composite.)"
+  },
+  {
+    id: 14, tier: "Easy", ksa: "Knowledge", bloom: "Remember",
+    stem: "What is the smallest ODD prime number?",
+    visual: "",
+    options: ["1", "2", "3", "5"],
+    answer: 2,
+    hint: "2 is prime, but is 2 odd? And is 1 prime?",
+    explanation: "1 is not prime and 2 is even, so 3 is the smallest odd prime number."
+  },
+  {
+    id: 15, tier: "Easy", ksa: "Skills", bloom: "Apply",
+    stem: "In the Sieve of Eratosthenes from 1 to 100, after crossing out 1 and circling 2, what do you cross out first?",
+    visual: "",
+    options: [
+      "All odd numbers",
+      "All multiples of 2 greater than 2 (4, 6, 8, ..., 100)",
+      "Only numbers ending in 0",
+      "All numbers greater than 50"
+    ],
+    answer: 1,
+    hint: "Keep 2 circled because it is prime, then eliminate every larger multiple of 2.",
+    explanation: "In the Sieve of Eratosthenes, you circle 2 and cross out all of its larger multiples (4, 6, 8, ..., 100), instantly removing nearly half of the grid!"
+  },
+  {
+    id: 16, tier: "Easy", ksa: "Knowledge", bloom: "Understand",
+    stem: "Which statement about prime and composite numbers is TRUE?",
+    visual: "",
+    options: [
+      "All odd numbers are prime",
+      "No even number is prime",
+      "Every composite number can be written as a product of prime numbers",
+      "Every number ending in 7 is prime"
+    ],
+    answer: 2,
+    hint: "Think about prime building blocks (e.g., 12 = 2 × 2 × 3) and test counterexamples like 9, 2, and 27.",
+    explanation: "By the Fundamental Theorem of Arithmetic, every composite number breaks down into a unique product of prime numbers. (9 and 27 are odd composites; 2 is an even prime.)"
+  },
+  {
+    id: 17, tier: "Easy", ksa: "Skills", bloom: "Apply",
+    stem: "Identify the ONLY prime number among the four choices below:",
+    visual: "",
+    options: ["25", "27", "29", "33"],
+    answer: 2,
+    hint: "Check 5 (ends in 5) and 3 (add the digits).",
+    explanation: "25 = 5 × 5, 27 = 3 × 9 (2+7=9), and 33 = 3 × 11 (3+3=6). Only 29 has no divisors other than 1 and 29."
+  },
+  {
+    id: 18, tier: "Easy", ksa: "Application", bloom: "Apply",
+    stem: "A classroom has 19 students. The teacher asks them to form equal-sized teams with more than 1 student per team and more than 1 team. Why is this impossible?",
+    visual: "",
+    options: [
+      "Because 19 is an even number",
+      "Because 19 is a prime number, so its only factors are 1 and 19",
+      "Because 19 is divisible by 3",
+      "Because 19 is too small to divide"
+    ],
+    answer: 1,
+    hint: "Equal-sized teams require a factor of 19 other than 1 and 19.",
+    explanation: "Since 19 is prime, its only whole-number factor pair is 1 × 19. You cannot split 19 students into equal groups of 2 or more without a remainder."
+  },
+  {
+    id: 19, tier: "Easy", ksa: "Knowledge", bloom: "Remember",
+    stem: "Two prime numbers that differ by exactly 2 (such as 11 and 13) are called 'twin primes.' Which pair below is ALSO a pair of twin primes?",
+    visual: "",
+    options: ["7 and 9", "17 and 19", "21 and 23", "25 and 27"],
+    answer: 1,
+    hint: "Both numbers in the pair must be prime!",
+    explanation: "Both 17 and 19 are prime and differ by 2 (19 − 17 = 2). In the other pairs, 9, 21, 25, and 27 are composite."
+  },
+  {
+    id: 20, tier: "Easy", ksa: "Skills", bloom: "Apply",
+    stem: "How many prime numbers exist between 21 and 30?",
+    visual: "Band: 21, 22, 23, 24, 25, 26, 27, 28, 29, 30",
+    options: ["1", "2", "3", "4"],
+    answer: 1,
+    hint: "Eliminate evens, 25 (÷ 5), and multiples of 3 (21 and 27). What remains?",
+    explanation: "Only 2 numbers in the 20s are prime: 23 and 29. (21 = 3 × 7, 25 = 5 × 5, 27 = 3 × 9, and all evens are composite.)"
+  },
+  {
+    id: 21, tier: "Easy", ksa: "Application", bloom: "Apply",
+    stem: "Which of the following numbers is a factor of 42 AND is a prime number?",
+    visual: "Factor pair clue:  42 = 2 × 3 × ?",
+    options: ["6", "7", "14", "21"],
+    answer: 1,
+    hint: "All four choices divide 42, so pick the one that is PRIME!",
+    explanation: "Although 6, 7, 14, and 21 are all factors of 42, only 7 is a prime number (42 = 2 × 3 × 7)."
+  },
+
+  // ---------- TIER 2: MEDIUM / DEVELOPING (8 Questions = 22.9%) ----------
+  {
+    id: 22, tier: "Medium", ksa: "Skills", bloom: "Analyze",
+    stem: "Exam Trap Alert! Many students think 51 is prime. Using the digit-sum trick, what is the true classification of 51?",
+    visual: "Test 51:  Sum of digits = 5 + 1",
+    options: [
+      "Prime, because it is odd and ends in 1",
+      "Composite, because 5 + 1 = 6 (divisible by 3: 51 = 3 × 17)",
+      "Composite, because it is divisible by 7",
+      "Neither prime nor composite"
+    ],
+    answer: 1,
+    hint: "Always add the digits of odd numbers ending in 1, 7, or 9 to test 3!",
+    explanation: "5 + 1 = 6, which is a multiple of 3. Dividing gives 51 ÷ 3 = 17, so 51 = 3 × 17 is a classic composite trap."
+  },
+  {
+    id: 23, tier: "Medium", ksa: "Skills", bloom: "Analyze",
+    stem: "Apply the fast divisibility rule for 7 (double the last digit and subtract from the remaining digits) to test 91. What does it prove?",
+    visual: "Rule for 7 on 91:   9 − 2(1) = ?",
+    options: [
+      "9 − 2 = 7, which divides by 7, so 91 is composite (7 × 13)",
+      "9 − 2 = 7, which is prime, so 91 is prime",
+      "91 is divisible by 3 because 9 + 1 = 10",
+      "91 is prime because it passes tests for 2, 3, and 5"
+    ],
+    answer: 0,
+    hint: "If the result of (rest − 2 × last digit) is 0 or a multiple of 7, the whole number divides by 7!",
+    explanation: "For 91: 9 − 2(1) = 7, which is divisible by 7. Indeed, 91 = 7 × 13—the #1 sneakiest composite trap under 100!"
+  },
+  {
+    id: 24, tier: "Medium", ksa: "Knowledge", bloom: "Remember",
+    stem: "Using the '44-22-322-321' phone-number memory trick, how many total prime numbers are there from 1 to 100?",
+    visual: "Decade Counts:  4 + 4 + 2 + 2 + 3 + 2 + 2 + 3 + 2 + 1",
+    options: ["21", "24", "25", "26"],
+    answer: 2,
+    hint: "Add up the ten digits in 44-22-322-321.",
+    explanation: "4 + 4 + 2 + 2 + 3 + 2 + 2 + 3 + 2 + 1 = 25. There are exactly 25 prime numbers between 1 and 100."
+  },
+  {
+    id: 25, tier: "Medium", ksa: "Skills", bloom: "Analyze",
+    stem: "Which single number in the 90s (from 91 to 100) is the ONLY prime number in that decade?",
+    visual: "Check the 90s:  91, 92, 93, 94, 95, 96, 97, 98, 99, 100",
+    options: ["91", "93", "97", "99"],
+    answer: 2,
+    hint: "Test 3 on 93 and 99, and test 7 on 91!",
+    explanation: "91 = 7 × 13, 93 = 3 × 31, and 99 = 3 × 33. Only 97 has no prime factor ≤ √97 (testing 2, 3, 5, and 7 all leave remainders)."
+  },
+  {
+    id: 26, tier: "Medium", ksa: "Skills", bloom: "Apply",
+    stem: "To check whether 83 is prime using the Square-Root (√n) Shortcut, which is the COMPLETE set of prime divisors you need to test?",
+    visual: "Since 9² = 81 and 10² = 100, √83 ≈ 9.1",
+    options: [
+      "Only 2 and 3",
+      "2, 3, 5, and 7",
+      "2, 3, 5, 7, 11, and 13",
+      "Every odd number from 3 to 41"
+    ],
+    answer: 1,
+    hint: "You only ever need to test prime numbers less than or equal to √83 ≈ 9.1.",
+    explanation: "Because √83 ≈ 9.1, you only test primes ≤ 9: namely 2, 3, 5, and 7. Since none divide 83 evenly, 83 is guaranteed to be prime!"
+  },
+  {
+    id: 27, tier: "Medium", ksa: "Skills", bloom: "Analyze",
+    stem: "Three of the numbers below are famous 'imposter primes' divisible by 3. Which ONE is actually a TRUE prime number?",
+    visual: "Candidates:  57,  73,  87,  93",
+    options: ["57", "73", "87", "93"],
+    answer: 1,
+    hint: "Compute the digit sum of each candidate right now!",
+    explanation: "57 (5+7=12, ÷3), 87 (8+7=15, ÷3), and 93 (9+3=12, ÷3) are all composite. Only 73 (7+3=10, and 73 ÷ 7 = 10 r3) is prime."
+  },
+  {
+    id: 28, tier: "Medium", ksa: "Application", bloom: "Apply",
+    stem: "What is the complete prime factorization of 60?",
+    visual: "Factor Tree Hint:  60 = 6 × 10",
+    options: [
+      "2 × 3 × 10",
+      "2 × 2 × 3 × 5",
+      "4 × 3 × 5",
+      "2 × 3 × 3 × 5"
+    ],
+    answer: 1,
+    hint: "Every factor in a prime factorization must be a prime number—no 4s or 10s allowed!",
+    explanation: "Breaking 60 down completely: 60 = 6 × 10 = (2 × 3) × (2 × 5) = 2 × 2 × 3 × 5 (or 2² × 3 × 5)."
+  },
+  {
+    id: 29, tier: "Medium", ksa: "Application", bloom: "Analyze",
+    stem: "In the Sieve of Eratosthenes up to 100, why can you STOP crossing out multiples after finishing the prime number 7?",
+    visual: "",
+    options: [
+      "Because 7 is the largest single-digit number",
+      "Because the next prime is 11, and 11 × 11 = 121 is already greater than 100",
+      "Because no composite number under 100 has a factor of 11",
+      "Because multiples of 11 are all even"
+    ],
+    answer: 1,
+    hint: "Any composite ≤ 100 must have at least one prime factor ≤ √100 = 10.",
+    explanation: "The next prime after 7 is 11, and 11² = 121 > 100. Every composite ≤ 100 that is a multiple of 11 (like 22, 33, 55, 77) was already crossed out by 2, 3, 5, or 7!"
+  },
+
+  // ---------- TIER 3: HARD / OLYMPIAD-CHALLENGING (6 Questions = 17.1%) ----------
+  {
+    id: 30, tier: "Hard", ksa: "Skills", bloom: "Analyze",
+    stem: "Challenge Above 100: A student tests 119 by checking 2, 3, and 5—none divide it. Is 119 prime or composite?",
+    visual: "Test 119 using the 7-rule:  11 − 2(9) = ?",
+    options: [
+      "Prime, because it ends in 9 and passes 2, 3, and 5",
+      "Composite, because 119 = 7 × 17",
+      "Composite, because 119 = 11 × 11",
+      "Prime, because 119 is just below 120"
+    ],
+    answer: 1,
+    hint: "Apply the 7-rule: 11 − 2(9) = 11 − 18 = −7. Is −7 a multiple of 7?",
+    explanation: "Using the 7-rule, 11 − 2(9) = −7, which is divisible by 7! Checking directly: 7 × 17 = 119, so 119 is a sneaky composite number."
+  },
+  {
+    id: 31, tier: "Hard", ksa: "Skills", bloom: "Evaluate",
+    stem: "Which number below passes ALL FOUR checks for 2, 3, 5, and 7—yet is STILL COMPOSITE?",
+    visual: "Caution: These numbers are greater than 100, so √n > 10!",
+    options: ["101", "103", "107", "121"],
+    answer: 3,
+    hint: "Since √n > 10 for numbers above 100, what is the NEXT prime you must test after 7?",
+    explanation: "121 is not divisible by 2, 3, 5, or 7, but it is divisible by the next prime, 11 (121 = 11 × 11)! Meanwhile, 101, 103, and 107 are all prime."
+  },
+  {
+    id: 32, tier: "Hard", ksa: "Skills", bloom: "Evaluate",
+    stem: "Use the alternating-digit rule for 11 on the number 143. What is its prime factorization?",
+    visual: "Rule for 11 on 143:  (1 + 3) − 4 = ?",
+    options: [
+      "143 is prime",
+      "143 = 7 × 21",
+      "143 = 11 × 13",
+      "143 = 3 × 47"
+    ],
+    answer: 2,
+    hint: "If the alternating digit difference equals 0 or a multiple of 11, then 11 is a factor!",
+    explanation: "Alternating digit check: (1 + 3) − 4 = 0, which proves 143 divides by 11. Dividing gives 143 ÷ 11 = 13, so 143 = 11 × 13."
+  },
+  {
+    id: 33, tier: "Hard", ksa: "Application", bloom: "Evaluate",
+    stem: "Prime Code Puzzle: A 2-digit locker code is a prime number. Its digits add up to 10, and if you reverse its digits, the new 2-digit number is ALSO prime. Which number is the code?",
+    visual: "Clues:  2-digit prime  |  digit sum = 10  |  reverse is also prime",
+    options: ["19", "37", "55", "64"],
+    answer: 1,
+    hint: "Check both the number AND its reversal! Remember 91 = 7 × 13!",
+    explanation: "55 and 64 are composite. 19 is prime and 1 + 9 = 10, but its reverse is 91 = 7 × 13 (composite!). 37 is prime, 3 + 7 = 10, and its reverse 73 is ALSO prime!"
+  },
+  {
+    id: 34, tier: "Hard", ksa: "Application", bloom: "Analyze",
+    stem: "The sum of two different prime numbers is 39. What is the PRODUCT of those two prime numbers?",
+    visual: "Equation:  p + q = 39  (where p and q are prime)",
+    options: ["74", "110", "182", "370"],
+    answer: 0,
+    hint: "Odd + Odd = Even! How can the sum of two primes be an ODD number (39)? One of them MUST be the only even prime!",
+    explanation: "Two odd primes always add to an even number. To get an odd sum (39), one prime MUST be 2! The other is 39 − 2 = 37 (which is prime). Their product is 2 × 37 = 74."
+  },
+  {
+    id: 35, tier: "Hard", ksa: "Application", bloom: "Evaluate",
+    stem: "Olympiad Finale: To test whether 197 is prime using the √n Shortcut, what is the LARGEST prime divisor you need to check?",
+    visual: "Square benchmarks:  13² = 169,  14² = 196,  15² = 225",
+    options: ["7", "11", "13", "17"],
+    answer: 2,
+    hint: "Find the largest prime number whose square is less than or equal to 197.",
+    explanation: "Since 14² = 196 < 197 < 15² = 225, √197 ≈ 14.04. The largest prime ≤ 14 is 13 (since 13² = 169 ≤ 197, while the next prime 17 has 17² = 289 > 197). Testing 2, 3, 5, 7, 11, and 13 proves 197 is prime!"
+  }
+];
+
+// =========================================================================
+// STATE MANAGEMENT
+// =========================================================================
+const TOTAL_SECONDS = 25 * 60; // 25 minutes
+let state = {
+  studentName: "Auripra",
+  studentGrade: "Grade 6 Mathematics",
+  mode: "progressive",
+  order: [], // array of question indices in QUESTION_BANK
+  currentIndex: 0,
+  answers: {}, // qId -> selected option index
+  flagged: {}, // qId -> boolean
+  hintsUsed: {}, // qId -> boolean
+  secondsLeft: TOTAL_SECONDS,
+  paused: false,
+  submitted: false,
+  timerInterval: null,
+  startedAt: null,
+  finishedAt: null,
+  reviewFilter: "all"
+};
+
+// DOM references
+const welcomeView = document.getElementById("welcomeView");
+const quizView = document.getElementById("quizView");
+const resultsView = document.getElementById("resultsView");
+const timerDisplay = document.getElementById("timerDisplay");
+const pauseBtn = document.getElementById("pauseBtn");
+const headerSubmitBtn = document.getElementById("headerSubmitBtn");
+const confirmModal = document.getElementById("confirmModal");
+const modalBody = document.getElementById("modalBody");
+const toastEl = document.getElementById("toast");
+
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => toastEl.classList.remove("show"), 3200);
+}
+
+function formatTime(sec) {
+  const s = Math.max(0, sec);
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+}
+
+function buildQuestionOrder(mode) {
+  // Progressive Adaptive strictly maintains 21 Easy -> 8 Medium -> 6 Hard
+  // Dynamic Streak Adaptive still guarantees 60% Easy -> Medium -> Hard overall,
+  // while interleaving challenge checkpoints when a student builds streaks.
+  const indices = QUESTION_BANK.map((_, i) => i);
+  if (mode === "progressive") return indices;
+  return indices; // dynamic adaptation happens live as student answers!
+}
+
+function updateTimerUI() {
+  timerDisplay.textContent = `⏱ ${formatTime(state.secondsLeft)}`;
+  if (state.secondsLeft <= 300 && !state.submitted) {
+    timerDisplay.classList.add("warning");
+  } else {
+    timerDisplay.classList.remove("warning");
+  }
+}
+
+function startTimer() {
+  clearInterval(state.timerInterval);
+  state.timerInterval = setInterval(() => {
+    if (state.paused || state.submitted) return;
+    state.secondsLeft -= 1;
+    updateTimerUI();
+    if (state.secondsLeft <= 0) {
+      clearInterval(state.timerInterval);
+      showToast("Time is up! Automatically grading your assessment...");
+      gradeAndShowResults();
+    }
+  }, 1000);
+}
+
+function getAdaptiveStatus() {
+  const q = QUESTION_BANK[state.order[state.currentIndex]];
+  const answeredIds = Object.keys(state.answers);
+  let correctSoFar = 0;
+  answeredIds.forEach(id => {
+    const item = QUESTION_BANK.find(x => x.id === Number(id));
+    if (item && state.answers[id] === item.answer) correctSoFar++;
+  });
+
+  if (q.tier === "Easy") {
+    return {
+      title: "Tier 1: Foundational Core (60%)",
+      note: `Building prime instincts & speed (${state.currentIndex + 1}/35). Answered: ${answeredIds.length}`
+    };
+  } else if (q.tier === "Medium") {
+    return {
+      title: "Tier 2: Strategic Shortcuts",
+      note: `Adaptive Escalation! Catching divisibility traps & √n tests (${state.currentIndex + 1}/35).`
+    };
+  } else {
+    return {
+      title: "Tier 3: Olympiad Challenge",
+      note: `Peak Adaptive Difficulty! Multi-step reasoning & primes > 100 (${state.currentIndex + 1}/35).`
+    };
+  }
+}
+
+function maybeAdaptDynamicOrder(currentPos) {
+  // In Dynamic Streak Adaptive mode, if the student answers 4 consecutive Easy Qs right,
+  // smoothly pull the next Medium challenge 1 slot closer while keeping all 35 Qs intact.
+  if (state.mode !== "dynamic") return;
+  const q = QUESTION_BANK[state.order[currentPos]];
+  if (q.tier !== "Easy") return;
+  if (state.answers[q.id] !== q.answer) return;
+
+  // Check if last 4 answered were correct
+  if (currentPos >= 3) {
+    let streak = 0;
+    for (let k = currentPos; k >= currentPos - 3; k--) {
+      const qk = QUESTION_BANK[state.order[k]];
+      if (state.answers[qk.id] === qk.answer) streak++;
+    }
+    if (streak === 4 && currentPos + 1 < state.order.length) {
+      const nextQ = QUESTION_BANK[state.order[currentPos + 1]];
+      if (nextQ.tier === "Easy") {
+        // Find first unanswered Medium after currentPos+1
+        const medPos = state.order.findIndex((idx, p) => p > currentPos + 1 && QUESTION_BANK[idx].tier === "Medium" && state.answers[QUESTION_BANK[idx].id] === undefined);
+        if (medPos !== -1) {
+          const [moved] = state.order.splice(medPos, 1);
+          state.order.splice(currentPos + 1, 0, moved);
+          showToast("🔥 4-Question Streak! Adaptive Engine unlocked a Tier 2 Challenge next!");
+        }
+      }
+    }
+  }
+}
+
+function renderQuestion() {
+  const qIdx = state.order[state.currentIndex];
+  const q = QUESTION_BANK[qIdx];
+  const total = state.order.length;
+  const answeredCount = Object.keys(state.answers).length;
+
+  document.getElementById("progressText").textContent = `Question ${state.currentIndex + 1} of ${total}`;
+  document.getElementById("answeredCountText").textContent = `Answered: ${answeredCount} / ${total}`;
+  document.getElementById("progressFill").style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+
+  // Badges
+  const tierClass = q.tier === "Easy" ? "badge-easy" : (q.tier === "Medium" ? "badge-med" : "badge-hard");
+  const ksaClass = q.ksa === "Knowledge" ? "badge-ksa-k" : (q.ksa === "Skills" ? "badge-ksa-s" : "badge-ksa-a");
+  document.getElementById("badgesRow").innerHTML = `
+    <span class="badge ${tierClass}">Difficulty: ${q.tier}</span>
+    <span class="badge ${ksaClass}">K-S-A: ${q.ksa}</span>
+    <span class="badge badge-bloom">Bloom's: ${q.bloom}</span>
+  `;
+
+  document.getElementById("qHeaderLabel").textContent = `Question ${state.currentIndex + 1} of ${total}`;
+  document.getElementById("qStem").textContent = q.stem;
+
+  const visEl = document.getElementById("qVisual");
+  if (q.visual) {
+    visEl.textContent = q.visual;
+    visEl.classList.remove("hidden");
+  } else {
+    visEl.classList.add("hidden");
+  }
+
+  // Options
+  const optContainer = document.getElementById("optionsContainer");
+  optContainer.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  q.options.forEach((optText, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "option-btn" + (state.answers[q.id] === idx ? " selected" : "");
+    btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${escapeHtml(optText)}</span>`;
+    btn.addEventListener("click", () => {
+      state.answers[q.id] = idx;
+      maybeAdaptDynamicOrder(state.currentIndex);
+      renderQuestion();
+      renderNavGrid();
+    });
+    optContainer.appendChild(btn);
+  });
+
+  // Hint
+  const hintBox = document.getElementById("hintBox");
+  if (state.hintsUsed[q.id]) {
+    hintBox.innerHTML = `<strong>Khan Academy Hint:</strong> ${escapeHtml(q.hint)}`;
+    hintBox.classList.remove("hidden");
+  } else {
+    hintBox.classList.add("hidden");
+  }
+
+  // Flag button
+  const flagBtn = document.getElementById("flagBtn");
+  flagBtn.textContent = state.flagged[q.id] ? "⚑ Flagged" : "⚑ Flag";
+  flagBtn.style.borderColor = state.flagged[q.id] ? "#F59E0B" : "";
+  flagBtn.style.background = state.flagged[q.id] ? "#FFFBEB" : "";
+
+  // Prev/Next buttons
+  document.getElementById("prevBtn").disabled = state.currentIndex === 0;
+  const nextBtn = document.getElementById("nextBtn");
+  if (state.currentIndex === total - 1) {
+    nextBtn.textContent = "Finish & Grade ✓";
+    nextBtn.className = "btn btn-coral";
+  } else {
+    nextBtn.textContent = "Next Question →";
+    nextBtn.className = "btn btn-primary";
+  }
+
+  // Adaptive sidebar banner
+  const adaptive = getAdaptiveStatus();
+  document.getElementById("adaptiveStageTitle").textContent = adaptive.title;
+  document.getElementById("adaptiveStageNote").textContent = adaptive.note;
+}
+
+function renderNavGrid() {
+  const grid = document.getElementById("navGrid");
+  grid.innerHTML = "";
+  state.order.forEach((qIdx, pos) => {
+    const q = QUESTION_BANK[qIdx];
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "nav-num";
+    if (pos === state.currentIndex) btn.classList.add("current");
+    if (state.answers[q.id] !== undefined) btn.classList.add("answered");
+    if (state.flagged[q.id]) btn.classList.add("flagged");
+    btn.textContent = String(pos + 1);
+    btn.title = `Q${pos + 1} (${q.tier} · ${q.ksa})`;
+    btn.addEventListener("click", () => {
+      state.currentIndex = pos;
+      renderQuestion();
+      renderNavGrid();
+    });
+    grid.appendChild(btn);
+  });
+}
+
+function computeReportData() {
+  const total = QUESTION_BANK.length;
+  let correct = 0;
+  let incorrect = 0;
+  let unanswered = 0;
+
+  const tiers = {
+    Easy: { label: "Tier 1: Easy (Foundational)", weight: "60.0%", total: 0, correct: 0 },
+    Medium: { label: "Tier 2: Medium (Developing)", weight: "22.9%", total: 0, correct: 0 },
+    Hard: { label: "Tier 3: Hard (Olympiad Challenge)", weight: "17.1%", total: 0, correct: 0 }
+  };
+
+  const ksa = {
+    Knowledge: { label: "Knowledge (K)", focus: "Prime definitions, exceptions & number facts", total: 0, correct: 0 },
+    Skills: { label: "Skills (S)", focus: "Fast divisibility rules, Sieve & √n speed tests", total: 0, correct: 0 },
+    Application: { label: "Application (A)", focus: "Word problems, factor trees & logic puzzles", total: 0, correct: 0 }
+  };
+
+  const items = state.order.map((qIdx, pos) => {
+    const q = QUESTION_BANK[qIdx];
+    const sel = state.answers[q.id];
+    const status = sel === undefined ? "unanswered" : (sel === q.answer ? "correct" : "incorrect");
+    tiers[q.tier].total += 1;
+    ksa[q.ksa].total += 1;
+    if (status === "correct") {
+      correct += 1;
+      tiers[q.tier].correct += 1;
+      ksa[q.ksa].correct += 1;
+    } else if (status === "incorrect") {
+      incorrect += 1;
+    } else {
+      unanswered += 1;
+    }
+    return { num: pos + 1, q, sel, status };
+  });
+
+  const pct = Math.round((correct / total) * 100);
+  let mastery = "Needs Focused Practice";
+  if (pct >= 90) mastery = "Mastery Distinction (Gold Scholar)";
+  else if (pct >= 80) mastery = "Proficient Mastery (Silver Scholar)";
+  else if (pct >= 70) mastery = "Developing Proficiency";
+  else if (pct >= 55) mastery = "Approaching Standard";
+
+  const timeUsedSec = TOTAL_SECONDS - state.secondsLeft;
+  return { total, correct, incorrect, unanswered, pct, mastery, timeUsedSec, tiers, ksa, items };
+}
+
+function gradeAndShowResults() {
+  state.submitted = true;
+  state.finishedAt = new Date();
+  clearInterval(state.timerInterval);
+
+  quizView.classList.add("hidden");
+  pauseBtn.classList.add("hidden");
+  headerSubmitBtn.classList.add("hidden");
+  confirmModal.classList.add("hidden");
+  resultsView.classList.remove("hidden");
+
+  const data = computeReportData();
+  document.getElementById("resStudentHeading").textContent = `${state.studentName} — ${state.studentGrade}`;
+  document.getElementById("resMetaLine").textContent =
+    `Completed: ${state.finishedAt.toLocaleString()} · Time Used: ${formatTime(data.timeUsedSec)} / 25:00 · Correct: ${data.correct}, Incorrect: ${data.incorrect}, Unanswered: ${data.unanswered}`;
+  document.getElementById("resScoreBig").textContent = `${data.correct} / ${data.total}`;
+  document.getElementById("resPercentBadge").textContent = `${data.pct}% · ${data.mastery}`;
+
+  // Tier Table
+  const tierBody = document.getElementById("tierStatsBody");
+  tierBody.innerHTML = "";
+  Object.values(data.tiers).forEach(t => {
+    const acc = t.total ? Math.round((t.correct / t.total) * 100) : 0;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><strong>${t.label}</strong></td><td>${t.weight}</td><td>${t.correct} / ${t.total}</td><td><strong>${acc}%</strong></td>`;
+    tierBody.appendChild(tr);
+  });
+
+  // KSA Table
+  const ksaBody = document.getElementById("ksaStatsBody");
+  ksaBody.innerHTML = "";
+  Object.values(data.ksa).forEach(k => {
+    const acc = k.total ? Math.round((k.correct / k.total) * 100) : 0;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><strong>${k.label}</strong></td><td>${k.focus}</td><td>${k.correct} / ${k.total}</td><td><strong>${acc}%</strong></td>`;
+    ksaBody.appendChild(tr);
+  });
+
+  renderReviewList(data);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderReviewList(data) {
+  const container = document.getElementById("reviewList");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  const filtered = data.items.filter(it => {
+    if (state.reviewFilter === "incorrect") return it.status !== "correct";
+    if (state.reviewFilter === "correct") return it.status === "correct";
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<p style="color: var(--muted); font-size: 1.02rem;">No questions match this filter.</p>`;
+    return;
+  }
+
+  filtered.forEach(({ num, q, sel, status }) => {
+    const div = document.createElement("div");
+    div.className = `review-item ${status}`;
+    const statusLabel = status === "correct"
+      ? `<span style="color: var(--emerald); font-weight: 700;">✓ Correct</span>`
+      : (status === "incorrect"
+        ? `<span style="color: var(--coral); font-weight: 700;">✗ Incorrect</span>`
+        : `<span style="color: #64748B; font-weight: 700;">— Unanswered</span>`);
+    const stuAns = sel !== undefined ? `${letters[sel]}. ${escapeHtml(q.options[sel])}` : "No answer selected";
+    const corAns = `${letters[q.answer]}. ${escapeHtml(q.options[q.answer])}`;
+
+    div.innerHTML = `
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+        <strong>Q${num}. [${q.tier} · ${q.ksa} · ${q.bloom}]</strong>
+        ${statusLabel}
+      </div>
+      <div style="font-size: 1.06rem; font-weight: 700; color: var(--navy); margin-bottom: 8px;">${escapeHtml(q.stem)}</div>
+      <div style="font-size: 0.96rem; margin-bottom: 3px;"><strong>Student Answer:</strong> ${stuAns}</div>
+      <div style="font-size: 0.96rem; color: var(--emerald);"><strong>Correct Answer:</strong> ${corAns}</div>
+      <div class="exp-box"><strong>Khan-Style Explanation:</strong> ${escapeHtml(q.explanation)}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+// =========================================================================
+// AUTOMATED WORD (.DOC) GRADING REPORT GENERATOR (Times New Roman)
+// =========================================================================
+function downloadWordReport() {
+  const data = computeReportData();
+  const letters = ["A", "B", "C", "D"];
+  const dateStr = (state.finishedAt || new Date()).toLocaleString();
+
+  const tierRowsHtml = Object.values(data.tiers).map(t => {
+    const acc = t.total ? Math.round((t.correct / t.total) * 100) : 0;
+    return `<tr>
+      <td style="padding:7px; border:1px solid #CBD5E1;"><b>${t.label}</b></td>
+      <td style="padding:7px; border:1px solid #CBD5E1; text-align:center;">${t.weight}</td>
+      <td style="padding:7px; border:1px solid #CBD5E1; text-align:center;">${t.correct} / ${t.total}</td>
+      <td style="padding:7px; border:1px solid #CBD5E1; text-align:center; color:#1D4ED8;"><b>${acc}%</b></td>
+    </tr>`;
+  }).join("");
+
+  const ksaRowsHtml = Object.values(data.ksa).map(k => {
+    const acc = k.total ? Math.round((k.correct / k.total) * 100) : 0;
+    return `<tr>
+      <td style="padding:7px; border:1px solid #CBD5E1;"><b>${k.label}</b></td>
+      <td style="padding:7px; border:1px solid #CBD5E1;">${k.focus}</td>
+      <td style="padding:7px; border:1px solid #CBD5E1; text-align:center;">${k.correct} / ${k.total}</td>
+      <td style="padding:7px; border:1px solid #CBD5E1; text-align:center; color:#047857;"><b>${acc}%</b></td>
+    </tr>`;
+  }).join("");
+
+  const keyRowsHtml = data.items.map(({ num, q, sel, status }) => {
+    const stuAns = sel !== undefined ? `${letters[sel]}. ${escapeHtml(q.options[sel])}` : "Unanswered";
+    const corAns = `${letters[q.answer]}. ${escapeHtml(q.options[q.answer])}`;
+    const stColor = status === "correct" ? "#047857" : (status === "incorrect" ? "#C2410C" : "#64748B");
+    const stText = status === "correct" ? "Correct" : (status === "incorrect" ? "Incorrect" : "Unanswered");
+    const bg = num % 2 === 0 ? "#F8FAFC" : "#FFFFFF";
+    return `<tr style="background:${bg};">
+      <td style="padding:6px; border:1px solid #CBD5E1; text-align:center;"><b>Q${num}</b><br/><span style="font-size:8.5pt; color:#4B5563;">${q.tier}<br/>${q.ksa}</span></td>
+      <td style="padding:6px; border:1px solid #CBD5E1;"><b>${escapeHtml(q.stem)}</b></td>
+      <td style="padding:6px; border:1px solid #CBD5E1;">${stuAns}</td>
+      <td style="padding:6px; border:1px solid #CBD5E1; color:#047857;"><b>${corAns}</b></td>
+      <td style="padding:6px; border:1px solid #CBD5E1; text-align:center; color:${stColor};"><b>${stText}</b></td>
+      <td style="padding:6px; border:1px solid #CBD5E1; font-size:9.5pt;">${escapeHtml(q.explanation)}</td>
+    </tr>`;
+  }).join("");
+
+  const wordHtml = `
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8" />
+<title>Prime Numbers Automated Grading Report</title>
+<style>
+  @page {
+    size: 8.5in 11in;
+    margin: 0.65in 0.65in 0.65in 0.65in;
+  }
+  body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 10.5pt;
+    color: #111827;
+    line-height: 1.38;
+  }
+  h1, h2, h3 {
+    font-family: "Times New Roman", Times, serif;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-family: "Times New Roman", Times, serif;
+  }
+</style>
+</head>
+<body>
+  <table style="width:100%; background:#132043; color:#FFFFFF; border-bottom:4px solid #F59E0B; margin-bottom:14px;">
+    <tr>
+      <td style="padding:16px 18px;">
+        <div style="font-size:9pt; color:#FCD34D; text-transform:uppercase; letter-spacing:1px;"><b>Automated Academic Grading Report</b></div>
+        <div style="font-size:18pt; font-weight:bold; margin:4px 0;">Grade 6 Mathematics: Adaptive Prime Numbers Assessment</div>
+        <div style="font-size:10pt; color:#DBEAFE;">Khan Academy-Style &amp; K-S-A Framework · 35 Questions (60% Easy → Medium → Hard)</div>
+      </td>
+    </tr>
+  </table>
+
+  <table style="margin-bottom:14px; background:#F1F5FB; border:1px solid #BFDBFE;">
+    <tr>
+      <td style="padding:9px 12px; width:50%;">
+        <b>Student Name:</b> ${escapeHtml(state.studentName)}<br/>
+        <b>Grade / Class:</b> ${escapeHtml(state.studentGrade)}<br/>
+        <b>Date &amp; Time:</b> ${escapeHtml(dateStr)}
+      </td>
+      <td style="padding:9px 12px; width:50%;">
+        <b>Final Score:</b> <span style="font-size:13pt; color:#1D4ED8;"><b>${data.correct} / ${data.total} (${data.pct}%)</b></span><br/>
+        <b>Mastery Level:</b> <b style="color:#047857;">${data.mastery}</b><br/>
+        <b>Time Used:</b> ${formatTime(data.timeUsedSec)} / 25:00
+      </td>
+    </tr>
+  </table>
+
+  <h2 style="font-size:12.5pt; color:#132043; border-bottom:2px solid #1D4ED8; padding-bottom:3px; margin:14px 0 8px;">1. Adaptive Difficulty Tier Performance</h2>
+  <table style="margin-bottom:14px;">
+    <thead>
+      <tr style="background:#132043; color:#FFFFFF;">
+        <th style="padding:7px; border:1px solid #132043; text-align:left;">Difficulty Tier</th>
+        <th style="padding:7px; border:1px solid #132043; text-align:center;">Blueprint Weight</th>
+        <th style="padding:7px; border:1px solid #132043; text-align:center;">Score</th>
+        <th style="padding:7px; border:1px solid #132043; text-align:center;">Accuracy</th>
+      </tr>
+    </thead>
+    <tbody>${tierRowsHtml}</tbody>
+  </table>
+
+  <h2 style="font-size:12.5pt; color:#132043; border-bottom:2px solid #1D4ED8; padding-bottom:3px; margin:14px 0 8px;">2. K-S-A Cognitive Domain Profile</h2>
+  <table style="margin-bottom:16px;">
+    <thead>
+      <tr style="background:#132043; color:#FFFFFF;">
+        <th style="padding:7px; border:1px solid #132043; text-align:left;">K-S-A Domain</th>
+        <th style="padding:7px; border:1px solid #132043; text-align:left;">Assessment Focus</th>
+        <th style="padding:7px; border:1px solid #132043; text-align:center;">Score</th>
+        <th style="padding:7px; border:1px solid #132043; text-align:center;">Accuracy</th>
+      </tr>
+    </thead>
+    <tbody>${ksaRowsHtml}</tbody>
+  </table>
+
+  <h2 style="font-size:12.5pt; color:#132043; border-bottom:2px solid #C2410C; padding-bottom:3px; margin:14px 0 8px;">3. Complete 35-Question Answer Key &amp; Khan-Style Explanations</h2>
+  <table>
+    <thead>
+      <tr style="background:#132043; color:#FFFFFF; font-size:9.5pt;">
+        <th style="padding:6px; border:1px solid #132043; width:9%;">Item</th>
+        <th style="padding:6px; border:1px solid #132043; width:24%;">Question</th>
+        <th style="padding:6px; border:1px solid #132043; width:15%;">Student Answer</th>
+        <th style="padding:6px; border:1px solid #132043; width:15%;">Correct Answer</th>
+        <th style="padding:6px; border:1px solid #132043; width:9%;">Status</th>
+        <th style="padding:6px; border:1px solid #132043; width:28%;">Step-by-Step Explanation</th>
+      </tr>
+    </thead>
+    <tbody>${keyRowsHtml}</tbody>
+  </table>
+</body>
+</html>`;
+
+  const blob = new Blob(["\ufeff", wordHtml], { type: "application/msword;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const safeName = (state.studentName || "Student").replace(/[^a-zA-Z0-9_-]+/g, "_");
+  a.href = url;
+  a.download = `Prime_Numbers_Grading_Report_${safeName}.doc`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast("Word Grading Report (.doc) downloaded!");
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function openSubmitModal() {
+  const answered = Object.keys(state.answers).length;
+  const remaining = QUESTION_BANK.length - answered;
+  modalBody.textContent = remaining > 0
+    ? `You have answered ${answered} of 35 questions (${remaining} unanswered). Are you ready to finish and generate your automated Word grading report?`
+    : `All 35 questions are answered! Ready to submit and generate your automated Word grading report?`;
+  confirmModal.classList.remove("hidden");
+}
+
+// =========================================================================
+// EVENT LISTENERS
+// =========================================================================
+document.getElementById("startExamBtn").addEventListener("click", () => {
+  const nameVal = document.getElementById("studentName").value.trim();
+  const gradeVal = document.getElementById("studentGrade").value.trim();
+  state.studentName = nameVal || "Auripra";
+  state.studentGrade = gradeVal || "Grade 6 Mathematics";
+  state.mode = document.getElementById("adaptiveMode").value;
+  state.order = buildQuestionOrder(state.mode);
+  state.currentIndex = 0;
+  state.answers = {};
+  state.flagged = {};
+  state.hintsUsed = {};
+  state.secondsLeft = TOTAL_SECONDS;
+  state.paused = false;
+  state.submitted = false;
+  state.startedAt = new Date();
+
+  welcomeView.classList.add("hidden");
+  resultsView.classList.add("hidden");
+  quizView.classList.remove("hidden");
+  pauseBtn.classList.remove("hidden");
+  headerSubmitBtn.classList.remove("hidden");
+  pauseBtn.textContent = "Pause";
+
+  updateTimerUI();
+  renderQuestion();
+  renderNavGrid();
+  startTimer();
+});
+
+pauseBtn.addEventListener("click", () => {
+  state.paused = !state.paused;
+  pauseBtn.textContent = state.paused ? "Resume" : "Pause";
+  showToast(state.paused ? "Timer paused." : "Timer resumed.");
+});
+
+document.getElementById("prevBtn").addEventListener("click", () => {
+  if (state.currentIndex > 0) {
+    state.currentIndex -= 1;
+    renderQuestion();
+    renderNavGrid();
+  }
+});
+
+document.getElementById("nextBtn").addEventListener("click", () => {
+  if (state.currentIndex < state.order.length - 1) {
+    state.currentIndex += 1;
+    renderQuestion();
+    renderNavGrid();
+  } else {
+    openSubmitModal();
+  }
+});
+
+document.getElementById("hintBtn").addEventListener("click", () => {
+  const q = QUESTION_BANK[state.order[state.currentIndex]];
+  state.hintsUsed[q.id] = !state.hintsUsed[q.id];
+  renderQuestion();
+});
+
+document.getElementById("flagBtn").addEventListener("click", () => {
+  const q = QUESTION_BANK[state.order[state.currentIndex]];
+  state.flagged[q.id] = !state.flagged[q.id];
+  renderQuestion();
+  renderNavGrid();
+});
+
+headerSubmitBtn.addEventListener("click", openSubmitModal);
+document.getElementById("sidebarSubmitBtn").addEventListener("click", openSubmitModal);
+document.getElementById("cancelModalBtn").addEventListener("click", () => confirmModal.classList.add("hidden"));
+document.getElementById("confirmSubmitBtn").addEventListener("click", gradeAndShowResults);
+document.getElementById("downloadWordBtn").addEventListener("click", downloadWordReport);
+
+document.getElementById("retakeBtn").addEventListener("click", () => {
+  clearInterval(state.timerInterval);
+  state.secondsLeft = TOTAL_SECONDS;
+  state.submitted = false;
+  updateTimerUI();
+  resultsView.classList.add("hidden");
+  welcomeView.classList.remove("hidden");
+});
+
+document.getElementById("reviewFilterBar").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-filter]");
+  if (!btn) return;
+  state.reviewFilter = btn.dataset.filter;
+  document.querySelectorAll("#reviewFilterBar button").forEach(b => {
+    b.className = b === btn ? "btn btn-primary" : "btn btn-outline";
+  });
+  renderReviewList(computeReportData());
+});
+
+// Keyboard navigation (Left / Right arrows when in quiz view)
+document.addEventListener("keydown", (e) => {
+  if (quizView.classList.contains("hidden") || !confirmModal.classList.contains("hidden")) return;
+  if (e.key === "ArrowRight" && state.currentIndex < state.order.length - 1) {
+    state.currentIndex += 1;
+    renderQuestion();
+    renderNavGrid();
+  } else if (e.key === "ArrowLeft" && state.currentIndex > 0) {
+    state.currentIndex -= 1;
+    renderQuestion();
+    renderNavGrid();
+  }
+});
+</script>
+</body>
+</html>
